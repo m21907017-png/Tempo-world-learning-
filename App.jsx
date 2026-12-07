@@ -16,7 +16,7 @@ export default function App() {
   const categories = ['All', 'Software Engineering', 'Artificial Intelligence', 'Machine Learning', 'Digital Marketing'];
   const visible = useMemo(() => courses.filter(c =>
     (filter === 'All' || c.category === filter) &&
-    (c.title + c.description + c.category).toLowerCase().includes(search.toLowerCase())
+    (c.title + (c.description || '') + c.category).toLowerCase().includes(search.toLowerCase())
   ), [filter, search]);
 
   return <div className="app-shell">
@@ -42,7 +42,7 @@ export default function App() {
         <div className="filters">{categories.map(c=><button key={c} className={filter===c?'active':''} onClick={()=>setFilter(c)}>{c}</button>)}</div>
         <div className="course-grid">{visible.map(c=><article className="course-card" key={c.id}><div className={'course-icon icon-'+(c.id%4)}>{['⌘','✧','▦','↗','⌘','✦'][c.id-1]}</div><div className="course-meta"><span>{c.category}</span><b className={c.access==='Free'?'free':'premium'}>{c.access}</b></div><h3>{c.title}</h3><p>{c.description}</p><div className="course-footer"><span>{c.level} · {c.lessons} lessons</span><button onClick={()=>setSelected(c)}>View course →</button></div></article>)}</div>
         {visible.length===0 && <p className="empty">No courses match your search. Try another keyword.</p>}
-      </section>
+      (c.title + (c.description || '') + c.category).toLowerCase()
       <section className="about" id="about"><div><span className="eyebrow">ABOUT TEMPO</span><h2>Progress, one lesson at a time.</h2></div><p>Tempo is being built to make technology and digital skills easier to learn. This starter interface uses sample courses; accounts, course content, payments and certificates will be connected in later development.</p></section>
     </main>
     <footer><a className="brand" href="#"><span className="brand-mark">T</span> tempo</a><span>© {new Date().getFullYear()} Tempo Learning. Keep learning.</span></footer>
